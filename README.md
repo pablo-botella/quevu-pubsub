@@ -1,5 +1,7 @@
 # quevu-pubsub
 
+Sends a log to Google Cloud Pub/Sub, or reads a subscription into a log.
+
 Google Cloud Pub/Sub as [quevu](https://github.com/pablo-botella/quevu)
 components, in both directions.
 
