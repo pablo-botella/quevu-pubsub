@@ -1,5 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <mkskill>
+  <version-spec params="major:byte,minor:[0-99],build:word">
+    <version major="0" minor="0" build="1" lock="major">
+      <ts>2026-12-17T10:30:26Z</ts>
+    </version>
+    <label key="title" volatile="true" default-to-ts="true">2026-12-17T10:30:26Z</label>
+    <create file="__publish.bat" git-ignore="true" eol="crlf">
+@echo off
+set TAG={$$$ version $$$}
+git rev-parse -q --verify refs/tags/%TAG% &gt;NUL 2&gt;&amp;1 &amp;&amp; goto :exists
+git ls-remote --exit-code --tags origin %TAG% &gt;NUL 2&gt;&amp;1 &amp;&amp; goto :exists
+git tag %TAG%
+git push origin main --tags
+exit /b 0
+:exists
+echo ERROR: tag %TAG% already exists - run -vinc first
+exit /b 1
+</create>
+  </version-spec>
   <project id="main" name="quevu-pubsub" project-type="Go-Module">
     <meta>
       <module>github.com/pablo-botella/quevu-pubsub</module>
@@ -7,4 +25,6 @@
       <description>Google Cloud Pub/Sub as quevu components for Go, in both directions: a writer that publishes what a log distributes to a topic, and an input that reads a subscription and feeds a log. Not yet verified against the real service. Use when working with github.com/pablo-botella/quevu-pubsub (package qpubsub).</description>
     </meta>
   </project>
+  <version-history max="10">
+    <release version="v0.0.1" ts="2026-12-17T10:30:26Z" title="2026-12-17T10:30:26Z" method="vinc-build"></release></version-history>
 </mkskill>
